@@ -1,0 +1,54 @@
+{
+  "_comment_root": "Claude-Code-Projekt-Settings. Aktiviert Hooks, setzt Permissions, definiert Defaults. Anpassbar pro Projekt. Lokale Overrides gehoeren in settings.local.json (gitignored).",
+
+  "permissions": {
+    "_comment": "defaultMode 'auto' = Claude darf Tool-Calls in dieser Allowlist ohne Rueckfrage. Andere brauchen Pruefen. 'prompt' = jede Aktion bestaetigen lassen.",
+    "defaultMode": "auto",
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep"
+    ],
+    "deny": []
+  },
+
+  "env": {
+    "_comment": "Projekt-weite Env-Variablen fuer Claude-Code. Geheimnisse hier NICHT eintragen — nur Defaults und Toggles."
+  },
+
+  "hooks": {
+    "_comment_hooks": "Beispiel-Registrierung. Aktiviert die .example.py-Files im hooks/-Ordner. Vor Aktivierung umbenennen (Datei ohne .example).",
+
+    "_SessionStart_example": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/session-bootstrap.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+
+    "_PreToolUse_example": [
+      {
+        "matcher": "WebFetch|WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/pretool-security-guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+
+  "_setup_hinweis": [
+    "Hooks oben sind unter '_'-Praefix deaktiviert. Nach Pruefung der hooks/*.example.py-Files:",
+    "1. Beispiel-Dateien umbenennen (Praefix .example.py raus)",
+    "2. In der Sektion 'hooks' den Praefix '_' entfernen, damit der Hook aktiv wird",
+    "3. Claude Code neu starten und Wirkung pruefen (z.B. WebFetch auf nicht-erlaubte Domain → Block)"
+  ]
+}

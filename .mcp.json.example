@@ -1,0 +1,39 @@
+{
+  "_comment": "Vorlage fuer MCP-Server-Konfiguration. Kopiere zu .mcp.json und ergaenze deine Tokens. .mcp.json ist via .gitignore ausgeschlossen — nur .example kommt ins Repo.",
+
+  "mcpServers": {
+
+    "_supabase_comment": "Supabase MCP — gibt Claude direkten Zugriff auf DB-Schema, RLS-Policies, Edge-Functions.",
+    "supabase": {
+      "command": "npx",
+      "args": ["-y", "@supabase/mcp-server-supabase"],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}",
+        "SUPABASE_PROJECT_REF": "${SUPABASE_PROJECT_REF}"
+      }
+    },
+
+    "_github_comment": "GitHub MCP — Issues, PRs, Repo-Reads. Token braucht nur read-Scope, ausser Du laesst Claude wirklich Code pushen.",
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+
+    "_filesystem_comment": "Filesystem MCP — gibt Claude Zugriff auf einen lokalen Pfad ausserhalb des Repos (z.B. Asset-Ordner). Vorsicht: nur Pfade angeben, die nicht Production-Secrets enthalten.",
+    "_filesystem_disabled": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/pfad/zum/erlaubten/ordner"]
+    }
+  },
+
+  "_env_hinweis": "Env-Variablen mit ${NAME}-Syntax werden aus .env / Shell geladen. Niemals Tokens im Klartext hier ablegen.",
+  "_setup_steps": [
+    "1. Datei kopieren: cp .mcp.json.example .mcp.json",
+    "2. Tokens in .env eintragen (NICHT in .mcp.json) und shell sourcen",
+    "3. Claude Code neu starten, MCP-Server-Status pruefen (`/mcp` in Claude Code)",
+    "4. .mcp.json bleibt in .gitignore — kontrolliere mit `git status`, dass es nicht im Stash landet"
+  ]
+}

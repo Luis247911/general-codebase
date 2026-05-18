@@ -1,0 +1,62 @@
+# --- Secrets / Environment -----------------------------------------------
+.env
+.env.local
+.env.*.local
+*.credentials.json
+secrets/
+.mcp.json
+
+# --- Node / Build --------------------------------------------------------
+node_modules/
+dist/
+build/
+.next/
+.vercel/
+.turbo/
+out/
+coverage/
+
+# --- Python / Hooks ------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Logs ----------------------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Claude Code ---------------------------------------------------------
+# Aktive Plaene sind projektspezifisch — nur das Beispiel bleibt im Repo
+.claude/plans/*
+!.claude/plans/EXAMPLE-PLAN.md
+.claude/settings.local.json
+.claude/cache/
+.claude/projects/
+
+# --- OS-Junk -------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# --- IDE / Editor --------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# --- Audit-Output --------------------------------------------------------
+.privacy-audit-report.txt
+
+# --- Lokale Build-Notizen / Quellen --------------------------------------
+# Notizen die waehrend des Template-Builds entstanden sind und nicht ins
+# Public-Repo gehoeren. Bei neuem Projekt frei nach Bedarf erweitern.
+Agenten-idee.txt
+*.private.md
+*.private.txt

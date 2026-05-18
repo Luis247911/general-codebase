@@ -1,0 +1,22 @@
+{
+  "_comment": "Vorlage fuer lokale Overrides. Kopiere zu settings.local.json (gitignored). Hier landen User-spezifische Praeferenzen, die NICHT im Repo geteilt werden sollen — z.B. eigene Toolings, Pfade, persoenliche Hook-Anpassungen.",
+
+  "permissions": {
+    "_comment": "Lokale Permission-Erweiterung. Diese Eintraege werden mit settings.json gemergt — was hier steht, ist ZUSAETZLICH erlaubt.",
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(pnpm test:*)",
+      "Bash(npm run dev:*)"
+    ]
+  },
+
+  "env": {
+    "_comment": "Lokale Env-Variablen fuer Claude-Code. Nur Toggles, keine Secrets."
+  },
+
+  "_setup_hinweis": [
+    "1. cp .claude/settings.local.example.json .claude/settings.local.json",
+    "2. Anpassen, was lokal anders sein soll",
+    "3. settings.local.json bleibt in .gitignore"
+  ]
+}
